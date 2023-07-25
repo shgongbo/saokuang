@@ -132,7 +132,7 @@ def find_kuangdian_main(s_x,s_y,distance,level_list,kuangdian_type_list):
                 if int(kuangdian[3]) in kuangdian_type_list and int(kuangdian[4]) < 8:
                     print(kuangdian)
                     res_list.append((kuangdian[1],kuangdian[2],kuangdian[3],kuangdian[4]))
-                    if len(res_list) >150:
+                    if len(res_list) >100:
                         return res_list
 
         except Exception as e:

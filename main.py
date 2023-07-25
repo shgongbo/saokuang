@@ -127,11 +127,11 @@ if __name__ == '__main__':
         # 第一个tcp请求
         timeString = int(time.time())
         zoneid = 501
-        uid = 501000035
+        uid = 501000525
         kuangchan = getKuangchan(timeString, uid, zoneid)
         jsonData = '''{"client_ip":"117.176.187.139","bh":1,"cmd":"map.scout","rnum":20,"zoneid":"501","rplatid":"20383117070","ts":1689914717,"access_token":"MWM5ZTZkN2IwMGMwZWYwOGEzZWJjZGViOWViODk1YTRhMTYwN2JlNw==","pname":"","bplat":"9001001","kuangchan":"779498f738971363952788390168fi64004183","system":"android","channelid":"0_28737","uid":501000372,"version":35,"appid":9001001,"platid":"3KW_20383117070","logints":1689914668,"lang":"cn","params":{"target":{"y":228,"x":242}}}'''
         # 解析 JSON 字符串为 Python 字典
-        jsonData = """{"client_ip":"117.176.186.181","bh":1,"cmd":"map.scout","rnum":10,"zoneid":"501","rplatid":"20383321950","ts":1690270797,"access_token":"NmE2MTM1M2ExMzc1ZjA1M2NkZWU5ODQ2MjU5N2QwODM4YTY0ZTRjMQ==","pname":"","bplat":"9001001","kuangchan":"698f7390581837128fi601666564164183","system":"android","channelid":"0_28737","uid":501000035,"version":35,"appid":9001001,"platid":"3KW_20383321950","logints":1690270790,"lang":"cn","params":{"target":{"y":248,"x":248}}}"""
+        jsonData = """{"client_ip":"117.176.186.181","bh":1,"cmd":"map.scout","rnum":57,"zoneid":"501","rplatid":"20383314630","ts":1690273236,"access_token":"YzdiNTRhNzRiNWY3YjUwYmRkZDU3YzViYjIxZmY2NmExZWRmYmZkOA==","pname":"","bplat":"9001001","kuangchan":"48130j8m048130201iz5G010Grv23904183","system":"android","channelid":"0_28737","uid":501000525,"version":35,"appid":9001001,"platid":"3KW_20383314630","logints":1690273108,"lang":"cn","params":{"target":{"y":236,"x":306}}}"""
         dataobj = json.loads(jsonData)
         dataobj["ts"] = str(timeString)
         dataobj["kuangchan"] = kuangchan
@@ -167,11 +167,14 @@ if __name__ == '__main__':
             zifuchuan = bytes.fromhex(recvData.hex()[14:])
             data = zlib.decompress(zifuchuan)
             print("mmm:", data)
+            if "captchaTs" in str(data):
+                exit(0)
         except Exception as e:
             print("aaa")
             print(e)
 
         client_socket.close()
+        time.sleep(1)
 
 
 
